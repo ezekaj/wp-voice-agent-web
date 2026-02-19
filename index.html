@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WP Voice Agent | Voice AI for WordPress</title>
+  <meta name="description" content="WordPress Voice AI Integration Framework. Works with any LLM, real-time voice streaming, and production-ready deployment.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #030303;
+      color: #f0f0f0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Syncopate', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    a {
+      color: #00f3ff;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    a:hover {
+      color: #ff003c;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* --- HERO --- */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      padding: 80px 24px;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(255, 0, 60, 0.05) 0%, rgba(0, 243, 255, 0.05) 50%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.2;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 .accent-red {
+      color: #ff003c;
+    }
+
+    .hero h1 .accent-cyan {
+      color: #00f3ff;
+    }
+
+    .hero .tagline {
+      font-size: clamp(0.9rem, 2vw, 1.15rem);
+      color: #a0a0a0;
+      max-width: 620px;
+      margin: 0 auto 40px;
+    }
+
+    .hero .cta-btn {
+      display: inline-block;
+      padding: 14px 40px;
+      border: 2px solid #ff003c;
+      color: #ff003c;
+      font-family: 'Syncopate', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      transition: all 0.3s ease;
+    }
+
+    .hero .cta-btn:hover {
+      background: #ff003c;
+      color: #030303;
+    }
+
+    /* --- SECTIONS --- */
+    section {
+      padding: 100px 0;
+    }
+
+    .section-title {
+      font-size: clamp(1.3rem, 3vw, 2rem);
+      margin-bottom: 16px;
+      color: #f0f0f0;
+    }
+
+    .section-subtitle {
+      color: #a0a0a0;
+      margin-bottom: 60px;
+      max-width: 600px;
+      font-size: 0.95rem;
+    }
+
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, #ff003c, #00f3ff);
+      margin-bottom: 60px;
+    }
+
+    /* --- PROBLEM / SOLUTION --- */
+    .problem-solution {
+      border-top: 1px solid #1a1a1a;
+    }
+
+    .ps-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+    }
+
+    .ps-card h3 {
+      font-size: 1rem;
+      margin-bottom: 20px;
+    }
+
+    .ps-card h3.problem-label {
+      color: #ff003c;
+    }
+
+    .ps-card h3.solution-label {
+      color: #00f3ff;
+    }
+
+    .ps-card p {
+      color: #b0b0b0;
+      font-size: 0.9rem;
+    }
+
+    .ps-card ul {
+      list-style: none;
+      margin-top: 16px;
+    }
+
+    .ps-card ul li {
+      color: #b0b0b0;
+      font-size: 0.9rem;
+      padding: 6px 0;
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .ps-card ul li::before {
+      content: '>';
+      position: absolute;
+      left: 0;
+      color: #ff003c;
+      font-weight: 700;
+    }
+
+    .ps-card.solution-card ul li::before {
+      color: #00f3ff;
+    }
+
+    /* --- FEATURES --- */
+    .features {
+      border-top: 1px solid #1a1a1a;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+    }
+
+    .feature-card {
+      padding: 32px;
+      border: 1px solid #1a1a1a;
+      transition: border-color 0.3s ease;
+    }
+
+    .feature-card:hover {
+      border-color: #ff003c;
+    }
+
+    .feature-icon {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #00f3ff;
+      margin-bottom: 20px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .feature-card h3 {
+      font-size: 0.8rem;
+      margin-bottom: 12px;
+      color: #f0f0f0;
+    }
+
+    .feature-card p {
+      color: #909090;
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+
+    /* --- TECH STACK --- */
+    .tech-stack {
+      border-top: 1px solid #1a1a1a;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .badge {
+      padding: 10px 22px;
+      border: 1px solid #2a2a2a;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: #c0c0c0;
+      transition: all 0.3s ease;
+    }
+
+    .badge:hover {
+      border-color: #00f3ff;
+      color: #00f3ff;
+    }
+
+    /* --- CTA --- */
+    .cta-section {
+      border-top: 1px solid #1a1a1a;
+      text-align: center;
+    }
+
+    .cta-section .section-title {
+      margin-bottom: 20px;
+    }
+
+    .cta-section p {
+      color: #a0a0a0;
+      margin-bottom: 40px;
+      font-size: 0.95rem;
+    }
+
+    .cta-section .cta-btn {
+      display: inline-block;
+      padding: 16px 48px;
+      border: 2px solid #ff003c;
+      color: #ff003c;
+      font-family: 'Syncopate', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      transition: all 0.3s ease;
+    }
+
+    .cta-section .cta-btn:hover {
+      background: #ff003c;
+      color: #030303;
+    }
+
+    /* --- FOOTER --- */
+    footer {
+      border-top: 1px solid #1a1a1a;
+      padding: 40px 0;
+      text-align: center;
+    }
+
+    footer p {
+      color: #606060;
+      font-size: 0.8rem;
+    }
+
+    footer a {
+      color: #808080;
+    }
+
+    footer a:hover {
+      color: #00f3ff;
+    }
+
+    /* --- RESPONSIVE --- */
+    @media (max-width: 768px) {
+      .ps-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      section {
+        padding: 60px 0;
+      }
+
+      .feature-card {
+        padding: 24px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero {
+        padding: 60px 16px;
+      }
+
+      .container {
+        padding: 0 16px;
+      }
+
+      .badges {
+        gap: 8px;
+      }
+
+      .badge {
+        padding: 8px 16px;
+        font-size: 0.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <h1>
+        <span class="accent-red">WP</span> Voice<br>
+        <span class="accent-cyan">Agent</span>
+      </h1>
+      <p class="tagline">
+        WordPress Voice AI Integration Framework. Plug any LLM into your WordPress site with real-time voice streaming.
+      </p>
+      <a href="#contact" class="cta-btn">Get the Framework</a>
+    </div>
+  </section>
+
+  <!-- PROBLEM / SOLUTION -->
+  <section class="problem-solution">
+    <div class="container">
+      <div class="divider"></div>
+      <h2 class="section-title">The Challenge</h2>
+      <p class="section-subtitle">
+        Adding voice AI to WordPress should not require months of custom engineering.
+      </p>
+      <div class="ps-grid">
+        <div class="ps-card">
+          <h3 class="problem-label">// Problem</h3>
+          <p>WordPress powers 40%+ of the web, but integrating voice AI requires stitching together speech-to-text, LLMs, text-to-speech, and real-time streaming from scratch -- with no standard approach.</p>
+          <ul>
+            <li>No turnkey voice AI solution for WordPress</li>
+            <li>LLM vendor lock-in with most platforms</li>
+            <li>Real-time audio streaming is hard to implement</li>
+            <li>Production deployment is poorly documented</li>
+          </ul>
+        </div>
+        <div class="ps-card solution-card">
+          <h3 class="solution-label">// Solution</h3>
+          <p>WP Voice Agent is a complete framework: a single-file WordPress plugin, a Node.js voice server, and a React frontend -- all wired together with Socket.IO for real-time streaming.</p>
+          <ul>
+            <li>Drop-in WordPress plugin (one PHP file)</li>
+            <li>Swap LLMs freely: GPT-4, Claude, Gemini, Llama</li>
+            <li>Real-time bidirectional audio via Socket.IO</li>
+            <li>Production deployment guides included</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <div class="container">
+      <div class="divider"></div>
+      <h2 class="section-title">Features</h2>
+      <p class="section-subtitle">
+        Everything you need to ship voice AI on WordPress.
+      </p>
+      <div class="features-grid">
+
+        <div class="feature-card">
+          <div class="feature-icon">{AI}</div>
+          <h3>Any LLM Backend</h3>
+          <p>Works with GPT-4, Claude, Gemini, Llama, or any OpenAI-compatible API. Swap providers without changing your frontend or plugin code.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">[~~]</div>
+          <h3>Real-Time Voice Streaming</h3>
+          <p>Bidirectional audio streaming via Socket.IO. Low-latency voice input and output with automatic buffering and reconnection handling.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">(vd)</div>
+          <h3>Voice Activity Detection</h3>
+          <p>Built-in VAD automatically detects when a user starts and stops speaking. No push-to-talk required -- natural conversational flow.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">[WP]</div>
+          <h3>Single-File Plugin</h3>
+          <p>The entire WordPress integration is a single PHP file. Drop it into wp-content/plugins, activate, and configure -- no build step required.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">&lt;G&gt;</div>
+          <h3>Google Cloud STT/TTS</h3>
+          <p>Powered by Google Cloud Speech-to-Text and Text-to-Speech for high-accuracy transcription and natural-sounding voice output across languages.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">[=>]</div>
+          <h3>Production Ready</h3>
+          <p>Includes comprehensive deployment guides for VPS, Docker, and managed hosting. SSL, process management, and scaling considerations covered.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TECH STACK -->
+  <section class="tech-stack">
+    <div class="container">
+      <div class="divider"></div>
+      <h2 class="section-title">Tech Stack</h2>
+      <p class="section-subtitle">
+        Battle-tested technologies, cleanly integrated.
+      </p>
+      <div class="badges">
+        <span class="badge">Node.js</span>
+        <span class="badge">Express</span>
+        <span class="badge">Socket.IO</span>
+        <span class="badge">React</span>
+        <span class="badge">Google Cloud STT/TTS</span>
+        <span class="badge">WordPress</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="contact">
+    <div class="container">
+      <div class="divider" style="margin-left: auto; margin-right: auto;"></div>
+      <h2 class="section-title">Start Building with Voice AI</h2>
+      <p>Get the framework, customize it for your use case, and ship voice-enabled WordPress sites.</p>
+      <a href="mailto:contact@zedigital.tech" class="cta-btn">Contact Us</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p>Built by <a href="https://zedigital.tech" target="_blank" rel="noopener">Z.E Digital Tech</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
